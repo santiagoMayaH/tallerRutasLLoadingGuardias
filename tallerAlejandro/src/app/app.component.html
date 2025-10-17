@@ -1,0 +1,30 @@
+<nav class="bg-indigo-600 p-4 shadow-lg sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <!-- Título del Dashboard -->
+        <div class="text-white text-2xl font-bold tracking-wider">
+            Mini Dashboard
+        </div>
+
+        <!-- Enlaces de Navegación -->
+        <div class="flex space-x-6">
+            <a routerLink="/users" routerLinkActive="font-extrabold border-b-2 border-white" class="text-white hover:text-indigo-200 transition duration-150 py-1">Usuarios</a>
+            <a routerLink="/posts" routerLinkActive="font-extrabold border-b-2 border-white" class="text-white hover:text-indigo-200 transition duration-150 py-1">Publicaciones (Posts)</a>
+        </div>
+
+        <!-- Botón de Login/Logout -->
+        <div>
+            <button
+                (click)="toggleLogin()"
+                class="px-4 py-2 rounded-full font-semibold transition duration-300"
+                [ngClass]="{'bg-green-400 text-gray-900 hover:bg-green-500': !isLoggedIn(), 'bg-red-400 text-gray-900 hover:bg-red-500': isLoggedIn()}"
+            >
+                {{ isLoggedIn() ? 'Cerrar Sesión' : 'Iniciar Sesión' }}
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Cargamos el contenido de /users o /posts -->
+<main class="py-8">
+    <router-outlet></router-outlet>
+</main>

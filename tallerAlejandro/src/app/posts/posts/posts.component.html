@@ -1,0 +1,24 @@
+<div class="main-content">
+    <div class="header">
+        <h2>Publicaciones del Sistema (Ruta Protegida)</h2>
+        <p>Esta sección solo es accesible después de iniciar sesión. ¡Funciona la Guardia!</p>
+    </div>
+
+    <div *ngIf="isLoading" class="loading-state">
+        <p>Cargando publicaciones...</p>
+    </div>
+
+    <div *ngIf="error" class="error-state">
+        <p>{{ error }}</p>
+    </div>
+
+    <div *ngIf="!isLoading && !error" class="card-grid">
+        <div *ngFor="let post of posts" class="card post-card">
+            <span class="user-id">Usuario ID: {{ post.userId }}</span>
+            <!-- Usamos TitleCasePipe para capitalizar el título -->
+            <h3>{{ post.title | titlecase }}</h3>
+            <!-- Usamos SlicePipe para limitar el cuerpo del post -->
+            <p>{{ post.body | slice:0:100 }}...</p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+<div class="main-content">
+    <div class="header">
+        <h2>Lista de Usuarios (Acceso Público)</h2>
+        <p>Esta sección es visible para todos y carga datos de usuarios.</p>
+    </div>
+
+    <!-- Indicador de Carga -->
+    <div *ngIf="isLoading" class="loading-state">
+        <p>Cargando usuarios...</p>
+    </div>
+
+    <!-- Mensaje de Error -->
+    <div *ngIf="error" class="error-state">
+        <p>{{ error }}</p>
+    </div>
+
+    <!-- Lista de Usuarios (Tarjetas) -->
+    <div *ngIf="!isLoading && !error" class="card-grid">
+        <div *ngFor="let user of users" class="card user-card">
+            <h3 class="name">{{ user.name }}</h3>
+            <p class="username">{{ '@' + user.username }}</p>
+            <hr>
+            <div class="contact-info">
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>Teléfono:</strong> {{ user.phone }}</p>
+                <p><strong>Compañía:</strong> {{ user.company.name }}</p>
+            </div>
+        </div>
+    </div>
+</div>
